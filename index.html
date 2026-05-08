@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alfredo | Portafolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #38bdf8;
+            --card-bg: #1e293b;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 5%;
+            background-color: rgba(15, 23, 42, 0.9);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--text-main);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 5%;
+            margin-top: 40px;
+        }
+
+        .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; }
+        .hero h2 { font-size: 1.8rem; color: var(--text-muted); margin-bottom: 2rem; font-weight: 400; }
+        .hero p { max-width: 600px; color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.1rem; }
+
+        .btn-group { display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap; }
+        
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.5rem;
+            padding: 0.8rem 1.8rem; border-radius: 50px;
+            text-decoration: none; font-weight: 600; transition: var(--transition);
+        }
+
+        .btn-primary { background-color: var(--accent); color: var(--bg-color); }
+        .btn-primary:hover { background-color: #0ea5e9; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(56, 189, 248, 0.2); }
+        .btn-outline { background-color: transparent; color: var(--text-main); border: 2px solid var(--accent); }
+        .btn-outline:hover { background-color: var(--accent); color: var(--bg-color); transform: translateY(-3px); }
+
+        /* Estructura de Secciones Nuevas */
+        .content-section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--text-main);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .card h4 {
+            color: var(--accent);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .card p { color: var(--text-muted); font-size: 1.05rem; flex-grow: 1; }
+
+        .card ul { list-style: none; color: var(--text-muted); margin-top: 1rem; }
+        .card ul li { margin-bottom: 0.8rem; display: flex; align-items: flex-start; gap: 0.8rem; }
+        .card ul li i { color: var(--accent); font-size: 1rem; margin-top: 0.3rem; }
+
+        /* Contenedor Responsivo para Videos de YouTube */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Tecnologías */
+        .skills-section {
+            background-color: var(--bg-color);
+            text-align: center;
+            padding-bottom: 5rem;
+        }
+
+        .skills-grid {
+            display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; max-width: 800px; margin: 0 auto;
+        }
+
+        .skill-tag {
+            background-color: var(--card-bg); padding: 0.8rem 1.5rem; border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.1); color: var(--accent); font-weight: 600;
+            transition: var(--transition); display: flex; align-items: center; gap: 0.5rem;
+        }
+        .skill-tag:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+        footer { text-align: center; padding: 2rem; color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.1); }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Alfre<span>do.</span></a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>¡Hola! Soy Alfredo</h1>
+        <h2>Estudiante de Ingeniería de Sistemas</h2>
+        <p>
+            Desarrollador enfocado en la creación de soluciones eficientes. 
+            Me apasiona el análisis de datos, la automatización de procesos y el diseño de arquitecturas de red.
+        </p>
+        
+        <div class="btn-group">
+            <a href="https://wa.me/59177762028" target="_blank" class="btn btn-primary">
+                <i class="fab fa-whatsapp"></i> Contáctame
+            </a>
+            <a href="https://www.linkedin.com/in/alfredjost" target="_blank" class="btn btn-outline">
+                <i class="fab fa-linkedin-in"></i> LinkedIn
+            </a>
+        </div>
+    </section>
+
+    <!-- Perfil (Misión y Visión) -->
+    <section class="content-section" style="background-color: var(--card-bg); max-width: 100%;" id="perfil">
+        <h3 class="section-title">Perfil Profesional</h3>
+        <div class="grid-container" style="max-width: 1200px; margin: 0 auto;">
+            <div class="card" style="background-color: var(--bg-color);">
+                <h4><i class="fas fa-bullseye"></i> Misión</h4>
+                <p>Culminar mi formación académica como Ingeniero de Sistemas, desarrollando soluciones tecnológicas eficientes e innovadoras que optimicen procesos y resuelvan problemas reales en el ámbito corporativo e institucional.</p>
+            </div>
+            <div class="card" style="background-color: var(--bg-color);">
+                <h4><i class="fas fa-eye"></i> Visión</h4>
+                <p>Consolidarme como un profesional referente dentro del ámbito financiero, aportando mis conocimientos en infraestructura, desarrollo de software y análisis de datos para modernizar e impulsar la toma de decisiones tecnológicas en el sector.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logros y Proyectos -->
+    <section class="content-section" id="logros">
+        <h3 class="section-title">Logros y Proyectos</h3>
+        <div class="grid-container">
+            <div class="card">
+                <h4><i class="fas fa-code"></i> Desarrollo y Sistemas</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> <strong>Farmacia Rocher Farma:</strong> Desarrollo en curso de un sistema integral de inventario (metodología FIFO) y facturación, preparado para conectarse con la API del SIAT.</li>
+                    <li><i class="fas fa-check"></i> Dashboard predictivo de carga de CPU utilizando Streamlit y Deep Learning para la gestión de recursos.</li>
+                    <li><i class="fas fa-check"></i> Creación de experiencias web interactivas personalizadas con integraciones de minijuegos.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h4><i class="fas fa-server"></i> Infraestructura y Redes</h4>
+                <ul>
+                    <li><i class="fas fa-check"></i> Monitorización de servidores y alertas tempranas con Grafana y Proxmox para Valores Unión SA (VUN).</li>
+                    <li><i class="fas fa-check"></i> Simulación de monitor de conectividad enfocado a la OVM de NAABOL.</li>
+                    <li><i class="fas fa-check"></i> Diseño y configuración avanzada de topologías de red en Cisco Packet Tracer.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gustos e Intereses -->
+    <section class="content-section" style="background-color: var(--card-bg); max-width: 100%;" id="gustos">
+        <h3 class="section-title">Gustos e Intereses</h3>
+        <div class="grid-container" style="max-width: 1200px; margin: 0 auto;">
+            <div class="card" style="background-color: var(--bg-color); text-align: center;">
+                <i class="fas fa-headphones-alt" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h4 style="justify-content: center;">Audio Hi-Fi y Música</h4>
+                <p>Entusiasta de la alta fidelidad, con afición por el Metal y el Rock en formatos sin pérdida (FLAC), disfrutando cada detalle sonoro mediante DACs y salidas balanceadas.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/9566zbyDezo" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="card" style="background-color: var(--bg-color); text-align: center;">
+                <i class="fas fa-gamepad" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h4 style="justify-content: center;">Gaming Estratégico</h4>
+                <p>Disfruto del análisis profundo del meta y la toma de decisiones tácticas en juegos competitivos como Teamfight Tactics y la saga Call of Duty.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/k2SBQHP6NFk" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+            </div>
+            <div class="card" style="background-color: var(--bg-color); text-align: center;">
+                <i class="fas fa-microchip" style="font-size: 2.5rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h4 style="justify-content: center;">Tecnología Continua</h4>
+                <p>Interés constante por explorar nuevos entornos, dominar la terminal y mantener mis sistemas operativos optimizados para el desarrollo.</p>
+                <div class="video-container">
+                    <iframe src="https://www.youtube.com/embed/oUYefJksO3w?list=PLg7ZNf8WsbWCQwxFYbJQt3kqApCwB9YdS" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="content-section skills-section">
+        <h3 class="section-title">Tecnologías Base</h3>
+        <div class="skills-grid">
+            <div class="skill-tag"><i class="fab fa-python"></i> Python</div>
+            <div class="skill-tag"><i class="fab fa-java"></i> Java</div>
+            <div class="skill-tag"><i class="fab fa-js"></i> JavaScript</div>
+            <div class="skill-tag"><i class="fab fa-php"></i> PHP</div>
+            <div class="skill-tag"><i class="fas fa-brain"></i> Machine Learning</div>
+            <div class="skill-tag"><i class="fas fa-network-wired"></i> Cisco / Redes</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Alfredo. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
